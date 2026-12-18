@@ -55,7 +55,7 @@
       <header class="ws-head">
         <div class="ws-meta">
           <span class="ws-course">${esc(ws.course || '')}</span>
-          <span class="ws-fields">Name<span class="blank w-lg"></span> Date<span class="blank"></span> Period<span class="blank w-sm"></span></span>
+          <span class="ws-fields">Name<span class="blank w-lg"></span> Date<span class="blank"></span> Period<span class="blank w-sm"></span>${ws.fields === 'test' ? ' Score<span class="blank w-sm"></span>' : ''}</span>
         </div>
         <h1 class="ws-title">${esc(ws.title || 'Worksheet')}</h1>
       </header>`;

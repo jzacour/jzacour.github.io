@@ -5,7 +5,8 @@
  *                  each block is a "section" with its own difficulty/format.
  * In both modes the sheet is editable: click a question to select it, then
  *   Space = swap for a new question, N = add a question, S = add space,
- *   B = page break, Del = remove, Alt+↑/↓ = move, ↑/↓ = select, Ctrl+Z = undo.
+ *   B = page break, Del = remove, Alt+↑/↓ = move, ↑/↓ = select,
+ *   Ctrl+Z = undo, Ctrl+Y / Ctrl+Shift+Z = redo. The view bar zooms the preview.
  * Depends on MU, WS, RENDER, MENU.
  * ===================================================================== */
 (function () {
@@ -19,10 +20,17 @@
     difficulty: 2, count: 20, format: 'fr', cols: 2, key: 'off',
     subs: {}, opts: {}, seed: newSeed(),
     sheetItems: [],
-    build: { title: 'Unit Test', headings: true, sections: [] },
+    builds: {
+      custom: { title: 'Practice Worksheet', headings: false, sections: [] },
+      build: { title: 'Unit Test', headings: true, sections: [] },
+    },
+    build: null,
     draft: { count: 5, difficulty: 2, format: 'fr' },
-    sel: null, undo: [],
+    sel: null, undo: [], redo: [],
   };
+  state.build = state.builds.build;
+  const isBuild = () => state.mode !== 'sheet';
+  const noun = () => (state.mode === 'custom' ? 'worksheet' : 'test');
   function newSeed() { return Math.floor(Math.random() * 900000) + 100000; }
   const isProb = (it) => it && !it.space && !it.pagebreak;
 
@@ -63,7 +71,7 @@
     if (!state.opts[id]) state.opts[id] = WS.defaults(t);
     buildTopicOptions();
     buildMenu($('#search').value);
-    if (state.mode === 'build') { updateBuilder(); return; }
+    if (isBuild()) { updateBuilder(); return; }
     if (!state.titleEdited) state.title = t.title;
     if (!keepSeed) state.seed = newSeed();
     $('#title').value = state.title;
@@ -93,17 +101,84 @@
   }
 
   /* ---------------- Undo ---------------- */
+  function current() { return JSON.stringify({ sheetItems: state.sheetItems, sections: state.build.sections, sel: state.sel }); }
   function snapshot() {
-    state.undo.push(JSON.stringify({ sheetItems: state.sheetItems, sections: state.build.sections, sel: state.sel }));
+    state.undo.push(current());
     if (state.undo.length > 40) state.undo.shift();
+    state.redo = [];
     updateSelbar();
+  }
+  function restore(s) {
+    const o = JSON.parse(s);
+    state.sheetItems = o.sheetItems; state.build.sections = o.sections; state.sel = o.sel;
+    saveBuild(); render(); updateBuilder(); updateSelbar();
   }
   function undo() {
     const s = state.undo.pop();
     if (!s) return;
-    const o = JSON.parse(s);
-    state.sheetItems = o.sheetItems; state.build.sections = o.sections; state.sel = o.sel;
-    saveBuild(); render(); updateBuilder();
+    state.redo.push(current());
+    restore(s);
+  }
+  function redo() {
+    const s = state.redo.pop();
+    if (!s) return;
+    state.undo.push(current());
+    restore(s);
+  }
+  function updateUndo() {
+    $('#undo').disabled = !state.undo.length;
+    $('#redo').disabled = !state.redo.length;
+  }
+
+  /* ---------------- Zoom ---------------- */
+  // 'fit' and 'two' are worked out from the preview's width; numbers are fixed zoom levels.
+  // Pages sit in a wrapping row, so at small zoom two (or more) pages show side by side.
+  const ZOOMS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 2];
+  const view = { mode: '1', z: 1, w: 0 };
+  function paperPx() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--paper-w')) * 96 || 816; }
+  function zoomFor(mode) {
+    const sh = $('#sheet');
+    const cs = getComputedStyle(sh);
+    const avail = sh.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+    if (mode === 'fit') return Math.max(0.2, Math.floor(avail / paperPx() * 100) / 100);
+    if (mode === 'two') return Math.max(0.15, Math.floor((avail - parseFloat(cs.columnGap || 24)) / (2 * paperPx()) * 100) / 100);
+    return Number(mode) || 1;
+  }
+  function applyZoom() {
+    view.z = zoomFor(view.mode);
+    $('#sheet').style.setProperty('--zoom', view.z);
+    const sel = $('#zoom');
+    sel.value = view.mode;
+    sel.querySelector('[value="fit"]').textContent = 'Fit width' + (view.mode === 'fit' ? ' (' + Math.round(view.z * 100) + '%)' : '');
+    sel.querySelector('[value="two"]').textContent = 'Two pages' + (view.mode === 'two' ? ' (' + Math.round(view.z * 100) + '%)' : '');
+    $('#zoom-out').disabled = view.z <= ZOOMS[0];
+    $('#zoom-in').disabled = view.z >= ZOOMS[ZOOMS.length - 1];
+  }
+  function setZoom(mode) {
+    view.mode = String(mode);
+    try { localStorage.setItem('mathsheets.zoom', view.mode); } catch (e) { /* ignore */ }
+    applyZoom();
+  }
+  function stepZoom(dir) {
+    const z = view.z;
+    const next = dir > 0 ? ZOOMS.find((v) => v > z + 0.004) : ZOOMS.slice().reverse().find((v) => v < z - 0.004);
+    if (next) setZoom(next);
+  }
+  function initZoom() {
+    let m = null;
+    try { m = localStorage.getItem('mathsheets.zoom'); } catch (e) { /* ignore */ }
+    // First visit: actual size if the paper fits, otherwise fit to the width.
+    view.mode = m && (m === 'fit' || m === 'two' || ZOOMS.includes(Number(m))) ? m : (zoomFor('fit') < 1 ? 'fit' : '1');
+    applyZoom();
+    $('#zoom').addEventListener('change', (e) => setZoom(e.target.value));
+    $('#zoom-out').addEventListener('click', () => stepZoom(-1));
+    $('#zoom-in').addEventListener('click', () => stepZoom(1));
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        const w = $('#sheet').clientWidth;
+        if (w !== view.w) { view.w = w; if (view.mode === 'fit' || view.mode === 'two') applyZoom(); }
+      }).observe($('#sheet'));
+    }
   }
 
   /* ---------------- Worksheet mode: generate ---------------- */
@@ -158,8 +233,8 @@
   }
   function updateBuilder() {
     const box = $('#builder');
-    box.hidden = state.mode !== 'build';
-    if (state.mode !== 'build') return;
+    box.hidden = !isBuild();
+    if (!isBuild()) return;
     const t = WS.topics[state.topicId];
     $('#b-topic').textContent = t ? t.title : 'Pick a topic from the menu';
     $('#b-add').disabled = !t;
@@ -198,9 +273,9 @@
 
   function render() {
     const secs = docSections();
-    if (state.mode === 'build' && !secs.length) {
+    if (isBuild() && !secs.length) {
       $('#sheet').innerHTML = `<section class="page empty"><h1 class="ws-title">${RENDER.esc(state.build.title || 'Unit Test')}</h1>
-        <div class="empty-msg"><p><strong>Your test is empty.</strong></p><ol><li>Pick a topic from the menu on the left.</li><li>Choose how many questions, the difficulty and the format.</li><li>Press <em>Add</em>. Then pick another topic and keep going.</li></ol>
+        <div class="empty-msg"><p><strong>Your ${noun()} is empty.</strong></p><ol><li>Pick a topic from the menu on the left.</li><li>Choose how many questions, the difficulty and the format.</li><li>Press <em>Add</em>. Then pick another topic and keep going.</li></ol>
         <p>On the sheet, click any question and press <kbd>Space</kbd> to swap it for a new one.</p></div></section>`;
       updateSelbar();
       return;
@@ -212,7 +287,8 @@
       sections: secs,
       showKey: state.key !== 'off',
       keyStyle: state.key,
-      seed: state.mode === 'sheet' && t ? `${t.id}-${state.difficulty}-${state.seed}` : 'custom test',
+      seed: state.mode === 'sheet' && t ? `${t.id}-${state.difficulty}-${state.seed}` : 'custom ' + noun(),
+      fields: state.mode === 'build' ? 'test' : '',
       sel: state.sel || {},
     });
     $('#seed').value = state.seed;
@@ -303,7 +379,7 @@
       const items = itemsOf(s);
       snapshot();
       items.splice(i, 1);
-      if (state.mode === 'build' && !items.some(isProb)) { state.build.sections.splice(s, 1); state.sel = null; }
+      if (isBuild() && !items.some(isProb)) { state.build.sections.splice(s, 1); state.sel = null; }
       else state.sel = items.length ? { s, i: Math.min(i, items.length - 1) } : null;
       afterEdit();
     },
@@ -334,7 +410,7 @@
     const bar = $('#selbar');
     const it = selItem();
     bar.hidden = !it;
-    $('#undo').disabled = !state.undo.length;
+    updateUndo();
     if (!it) return;
     $('#sel-label').textContent = isProb(it) ? `Question ${numberOf(state.sel)} selected` : it.space ? `Extra space (${it.space} in) selected` : 'Page break selected';
     bar.querySelector('[data-act="swap"]').disabled = !isProb(it);
@@ -343,21 +419,23 @@
 
   /* ---------------- Persistence ---------------- */
   function saveBuild() {
-    if (state.mode !== 'build') return;
-    try { localStorage.setItem('mathsheets.build', JSON.stringify({ build: state.build, draft: state.draft })); } catch (e) { /* storage full or blocked */ }
+    if (!isBuild()) return;
+    try { localStorage.setItem('mathsheets.' + state.mode, JSON.stringify({ build: state.build, draft: state.draft })); } catch (e) { /* storage full or blocked */ }
   }
   function loadBuild() {
-    try {
-      const o = JSON.parse(localStorage.getItem('mathsheets.build') || 'null');
-      if (o && o.build && Array.isArray(o.build.sections)) {
-        o.build.sections = o.build.sections.filter((s) => WS.topics[s.topicId]);
-        state.build = Object.assign(state.build, o.build);
-        state.draft = Object.assign(state.draft, o.draft || {});
-      }
-    } catch (e) { /* ignore */ }
+    ['custom', 'build'].forEach((m) => {
+      try {
+        const o = JSON.parse(localStorage.getItem('mathsheets.' + m) || 'null');
+        if (o && o.build && Array.isArray(o.build.sections)) {
+          o.build.sections = o.build.sections.filter((s) => WS.topics[s.topicId]);
+          Object.assign(state.builds[m], o.build);
+          state.draft = Object.assign(state.draft, o.draft || {});
+        }
+      } catch (e) { /* ignore */ }
+    });
   }
   function saveHash() {
-    if (state.mode === 'build') { history.replaceState(null, '', '#build'); return; }
+    if (isBuild()) { history.replaceState(null, '', '#' + state.mode); return; }
     const p = new URLSearchParams({
       t: state.topicId, c: state.courseIdx, d: state.difficulty, n: state.count, f: state.format,
       k: state.key, s: state.seed, cols: state.cols,
@@ -365,7 +443,7 @@
     history.replaceState(null, '', '#' + p.toString());
   }
   function loadHash() {
-    if (location.hash === '#build') { setMode('build'); return true; }
+    if (location.hash === '#build' || location.hash === '#custom') { setMode(location.hash.slice(1)); return true; }
     const p = new URLSearchParams(location.hash.slice(1));
     if (!p.get('t') || !WS.topics[p.get('t')]) return false;
     state.difficulty = Number(p.get('d')) || 2;
@@ -395,10 +473,15 @@
   function setMode(mode, quiet) {
     state.mode = mode;
     state.sel = null;
+    state.undo = []; state.redo = [];
+    updateUndo();
+    if (state.builds[mode]) state.build = state.builds[mode];
+    $('#b-headings').checked = state.build.headings;
+    $('#b-outname').textContent = mode === 'custom' ? 'Your worksheet' : 'Your test';
     document.body.dataset.mode = mode;
     document.querySelectorAll('#modes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
-    $('#title').value = mode === 'build' ? state.build.title : state.title;
-    $('#regen').innerHTML = mode === 'build' ? '&#8635; New numbers (all)' : '&#8635; Regenerate';
+    $('#title').value = isBuild() ? state.build.title : state.title;
+    $('#regen').innerHTML = isBuild() ? '&#8635; New numbers (all)' : '&#8635; Regenerate';
     updateBuilder();
     if (quiet) return;
     if (mode === 'sheet' && state.topicId && state.sheetTopic !== state.topicId) { selectTopic(state.topicId, state.courseIdx); return; }
@@ -410,6 +493,10 @@
   /* ---------------- Events ---------------- */
   function init() {
     if (!window.katex) document.body.classList.add('no-katex');
+    initZoom();
+    $('#undo').addEventListener('click', undo);
+    $('#redo').addEventListener('click', redo);
+    ['#undo', '#redo', '#zoom-out', '#zoom-in'].forEach((q) => $(q).addEventListener('mousedown', (e) => e.preventDefault())); // keep Space for swapping
     loadBuild();
     buildMenu('');
     $('#menu').addEventListener('click', (e) => {
@@ -422,7 +509,7 @@
     $('#modes').addEventListener('click', (e) => { const b = e.target.closest('button[data-mode]'); if (b && b.dataset.mode !== state.mode) setMode(b.dataset.mode); });
     $('#search').addEventListener('input', (e) => buildMenu(e.target.value));
     $('#title').addEventListener('input', (e) => {
-      if (state.mode === 'build') { state.build.title = e.target.value; saveBuild(); } else { state.title = e.target.value; state.titleEdited = !!e.target.value; }
+      if (isBuild()) { state.build.title = e.target.value; saveBuild(); } else { state.title = e.target.value; state.titleEdited = !!e.target.value; }
       render();
     });
     $('#difficulty').addEventListener('change', (e) => { state.difficulty = Number(e.target.value); generate(); });
@@ -431,7 +518,7 @@
     $('#cols').addEventListener('change', (e) => { state.cols = Number(e.target.value); render(); saveHash(); });
     $('#key').addEventListener('change', (e) => { state.key = e.target.value; render(); saveHash(); });
     $('#regen').addEventListener('click', () => {
-      if (state.mode === 'build') {
+      if (isBuild()) {
         if (!state.build.sections.length) return;
         snapshot();
         state.build.sections.forEach((s, i) => regenSection(i, true));
@@ -491,12 +578,13 @@
       if (!b) return;
       const a = b.dataset.act;
       if (a === 'up') ACT.move(-1); else if (a === 'down') ACT.move(1); else if (a === 'close') select(null);
-      else if (a === 'undo') undo(); else ACT[a]();
+      else ACT[a]();
     });
 
     document.addEventListener('keydown', (e) => {
       const tag = document.activeElement ? document.activeElement.tagName : '';
       if (/INPUT|SELECT|TEXTAREA/.test(tag)) return;
+      if ((e.ctrlKey || e.metaKey) && ((e.key.toLowerCase() === 'z' && e.shiftKey) || e.key.toLowerCase() === 'y')) { e.preventDefault(); redo(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
       if (e.ctrlKey || e.metaKey) return;
       if (state.sel) {
