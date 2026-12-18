@@ -9,5 +9,5 @@ James's interim home for teacher tools while mrzacour.com is blocked by the scho
 - Hosting: GitHub Pages from repo `jzacour/jzacour.github.io`, deployed by `.github/workflows/pages.yml` (publishes `public/`) on every push to `main`. Live at https://jzacour.github.io.
 - Linked from James's teacher Google Site as "Teacher Tools".
 - This repo never changes mrzacour.com. Pages copied from mrzacour (graph paper, axes, slope worksheet, math maze) keep their sheet-footer hooks; see mrzacour's CLAUDE.md "Footer on printable sheets" if one is re-copied from its artifact.
-- `zhome.js` here is mrzacour's with the home button and licence link pointing to this site.
+- `zhome.js` here is mrzacour's with the home button and licence link pointing to this site, and it pins the licence line small on side-by-side pages (body is a flex row or grid, like MathSheets) so it doesn't squeeze them.
 - Python Playground is linked at `/python-playground/`, served by its own repo's Pages (`jzacour/python-playground`), not copied here.
