@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>MathSheets</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+
+  <aside id="sidebar" class="no-print">
+    <div class="brand"><span class="logo">&Sigma;</span> MathSheets</div>
+    <div id="modes" role="group" aria-label="Mode"><button data-mode="sheet" aria-pressed="true">Worksheet</button><button data-mode="build" aria-pressed="false">Build a test</button></div>
+    <input id="search" type="search" placeholder="Search topics…" aria-label="Search topics">
+    <nav id="menu" aria-label="Topics"></nav>
+  </aside>
+
+  <main>
+    <div id="toolbar" class="no-print">
+      <button id="menu-toggle" class="icon" title="Topics" aria-label="Show topics">&#9776;</button>
+      <label class="grow">Title <input id="title" type="text"></label>
+      <label class="sheet-only">Difficulty
+        <select id="difficulty"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Hard</option></select>
+      </label>
+      <label class="sheet-only">Questions
+        <select id="count"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option></select>
+      </label>
+      <label class="sheet-only">Format
+        <select id="format"><option value="fr">Free response</option><option value="mc">Multiple choice</option></select>
+      </label>
+      <label>Columns
+        <select id="cols"><option>1</option><option selected>2</option><option>3</option></select>
+      </label>
+      <label>Answer key
+        <select id="key"><option value="off">Hide</option><option value="full">Show (full)</option><option value="compact">Show (answers only)</option></select>
+      </label>
+      <label class="sheet-only">Code <input id="seed" type="number" min="1" title="Worksheet code — enter the same code to get the same worksheet"></label>
+      <button id="regen" class="primary" title="New numbers (R)">&#8635; Regenerate</button>
+      <button id="print" title="Print">&#128438; Print</button>
+    </div>
+    <div id="builder" class="no-print" hidden>
+      <div class="b-add">
+        <div class="b-topicbox"><span class="b-cap">Add questions from</span><strong id="b-topic">Pick a topic from the menu</strong></div>
+        <label>Questions <input id="b-count" type="number" min="1" max="40" value="5"></label>
+        <label>Difficulty <select id="b-diff"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Hard</option></select></label>
+        <label>Format <select id="b-format"><option value="fr">Free response</option><option value="mc">Multiple choice</option></select></label>
+        <button id="b-add" class="primary">+ Add 5 questions</button>
+      </div>
+      <div class="b-outline">
+        <div class="b-outhead"><strong>Your test</strong> <span id="b-total">No questions yet</span>
+          <label class="chk"><input type="checkbox" id="b-headings" checked> Part headings</label>
+          <button id="b-clear" class="small">Clear all</button></div>
+        <ol id="b-sections"></ol>
+      </div>
+    </div>
+    <div id="topic-opts" class="no-print" hidden></div>
+    <p class="hint no-print">Tip: click a question on the sheet, then press <kbd>Space</kbd> to swap it for a new one.</p>
+    <div id="sheet"></div>
+    <div id="selbar" class="no-print" hidden>
+      <span id="sel-label">Question selected</span>
+      <button data-act="swap" class="primary">&#8635; Swap <kbd>Space</kbd></button>
+      <button data-act="add">+ Question <kbd>N</kbd></button>
+      <button data-act="space">&#8597; Add space <kbd>S</kbd></button>
+      <button data-act="pagebreak">Page break <kbd>B</kbd></button>
+      <button data-act="up" title="Move up (Alt+&#8593;)">&#9650;</button>
+      <button data-act="down" title="Move down (Alt+&#8595;)">&#9660;</button>
+      <button data-act="del">&#10005; Remove <kbd>Del</kbd></button>
+      <button data-act="undo" id="undo">Undo <kbd>Ctrl+Z</kbd></button>
+      <button data-act="close" title="Deselect (Esc)">Done</button>
+    </div>
+  </main>
+
+  <!-- Classic scripts (no build step, works from file://) -->
+  <script src="js/mathUtils.js"></script>
+  <script src="js/svg.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/generators/number.js"></script>
+  <script src="js/generators/expressions.js"></script>
+  <script src="js/generators/equations.js"></script>
+  <script src="js/generators/linear.js"></script>
+  <script src="js/generators/polynomials.js"></script>
+  <script src="js/generators/geometry.js"></script>
+  <script src="js/generators/stats.js"></script>
+  <script src="js/generators/more.js"></script>
+  <script src="js/menu.js"></script>
+  <script defer src="js/app.js"></script>
+
+<script src="/zhome.js"></script>
+</body></html>

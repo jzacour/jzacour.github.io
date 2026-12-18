@@ -1,0 +1,26 @@
+{
+ "site": "teacher-tools",
+ "url": "https://jzacour.github.io",
+ "home": "zhome.js",
+ "sections": ["tools", "worksheets", "utilities"],
+ "items": {
+  "random-group-generator": {"file": "tools/random-group-generator.html", "slug": "f4a6bb8c-65ba-477e-a35f-82057bd87eab"},
+  "scattergories-timer": {"file": "tools/scattergories-timer.html", "slug": "da7c377e-a9de-4747-b7f0-b4df3012e68a"},
+  "mastery-quiz-generator": {"file": "tools/mastery-quiz-generator.html", "slug": "d11672b1-5fa3-4d5e-8e91-dfb89c8f4a70"},
+  "calculator-emulator": {"file": "tools/calculator-emulator.html", "slug": "1f282f79-b01e-4d59-b0dd-43c80ff5c26c", "note": "artifact \"SHARP EL-510RT Emulator\""},
+  "mathsheets": {"file": "worksheets/mathsheets/", "slug": "e60b47b5-27a5-4c6b-ac0f-bd4f7c21b39a", "folder": true, "note": "only the served files are copied (no .md/.txt notes, source/ or tests/)"},
+  "slope-worksheet-creator": {"file": "worksheets/slope-worksheet-creator.html", "slug": "dd484708-7662-4c4e-a0e8-2dcfec18e577", "pos": "left", "hooks": true},
+  "math-maze-maker": {"file": "worksheets/math-maze-maker.html", "slug": "8f25068a-ed90-488f-814d-70d6936810b4", "hooks": true},
+  "worksheet-grapher": {"file": "worksheets/worksheet-grapher.html", "slug": "8a1af5f6-5356-466c-9bb2-a3615837c0ab"},
+  "graph-paper-generator": {"file": "worksheets/graph-paper-generator.html", "slug": "82a1676d-813d-4516-9c77-286ac794beed", "hooks": true},
+  "axes-graph-maker": {"file": "worksheets/axes-graph-maker.html", "slug": "7e0a6947-3b0b-453c-ab1e-aa7d78e7513a", "hooks": true},
+  "line-art-maker": {"file": "worksheets/line-art-maker.html", "slug": "487b870a-6c6d-4be5-a7cd-f825ff43fb22"},
+  "word-search-maker": {"file": "worksheets/word-search-maker.html", "slug": "232fe7a5-a936-493e-a384-cca577dfff16"},
+  "sudoku-generator": {"file": "worksheets/sudoku-generator.html", "slug": "ffdec1ee-a4dc-4b7b-a1f6-e5d9b4b6aee6"},
+  "kakuro-generator": {"file": "worksheets/kakuro-generator.html", "slug": "7f77a9fe-9d73-4273-9c60-1b82141243bb"},
+  "cage-math-puzzles": {"file": "worksheets/cage-math-puzzles.html", "slug": "79e4589e-43e4-4e85-9abb-d32a5d420575"},
+  "markdown-to-google-doc": {"file": "utilities/markdown-to-google-doc.html", "slug": "ecbda096-3722-4ce1-b10f-f817b2c46a4a"},
+  "heic-to-jpg": {"file": "utilities/heic-to-jpg.html", "slug": "94573390-c2b5-4a24-b37a-14fa6dbe291b"},
+  "background-remover": {"file": "utilities/background-remover.html", "slug": "3d0e6bc6-97a0-4293-9fc9-001d0bf8cd21"}
+ }
+}
