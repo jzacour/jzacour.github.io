@@ -15,11 +15,11 @@
         linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px) 0 0 / 28px 28px,
         var(--hero);
     }
-    .hero .wrap { position: relative; z-index: 1; padding-top: 3.5rem; padding-bottom: 3.75rem; }
-    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.05; margin: 0 0 .9rem; text-shadow: 0 2px 16px rgba(40,0,80,.25); }
+    .hero .wrap { position: relative; z-index: 1; padding-top: 1.6rem; padding-bottom: 1.7rem; }
+    .hero h1 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); line-height: 1.1; margin: 0 0 .35rem; text-shadow: 0 2px 16px rgba(40,0,80,.25); }
     .hero h1 .hl { color: var(--yellow); }
-    .hero p { margin: 0; font-size: 1.15rem; max-width: 38rem; color: rgba(255,255,255,.93); }
-    .note { margin-top: 1rem !important; font-size: .95rem !important; }
+    .hero p { margin: 0; font-size: 1.02rem; max-width: 44rem; color: rgba(255,255,255,.93); }
+    .note { margin-top: .3rem !important; font-size: .85rem !important; }
   </style>
 </head>
 <body>
@@ -48,81 +48,57 @@
 
   <main class="wrap">
     <section class="section" aria-label="Tools">
-      <div class="grid">
+      <div class="grid cats">
         <article class="card blue" id="tools">
-          <div class="top"><div class="icon" aria-hidden="true">&#x2211;</div><h2>Classroom tools</h2></div>
+          <a class="top" href="/more/classroom-tools.html" title="See all classroom tools"><div class="icon" aria-hidden="true">&#x2211;</div><h2>Classroom tools</h2></a>
           <div class="body">
             <p>Things to use during class.</p>
             <ul class="links">
               <li><a href="/tools/random-group-generator.html"><b>Random Group Generator</b><span>Split a class list into random groups</span></a></li>
-              <li><a href="/tools/calculator-emulator.html"><b>Calculator Emulator</b><span>A scientific calculator (SHARP EL-510RT) on screen</span></a></li>
               <li><a href="/python-playground/"><b>Python Playground</b><span>Write and run Python code in your browser</span></a></li>
+              <li><a href="/tools/calculator-emulator.html"><b>Calculator Emulator</b><span>A scientific calculator (SHARP EL-510RT) on screen</span></a></li>
             </ul>
           </div>
         </article>
 
         <article class="card green" id="worksheets">
-          <div class="top"><div class="icon" aria-hidden="true">&#x270E;</div><h2>Worksheet makers</h2></div>
+          <a class="top" href="/more/worksheet-makers.html" title="See all worksheet makers"><div class="icon" aria-hidden="true">&#x270E;</div><h2>Worksheet makers</h2></a>
           <div class="body">
             <p>Fresh, printable practice, quizzes and paper.</p>
             <ul class="links">
               <li><a href="/worksheets/mathsheets/"><b>MathSheets</b><span>Printable worksheets on many math topics</span></a></li>
               <li><a href="/tools/mastery-quiz-generator.html"><b>Mastery Quiz Generator</b><span>Build quizzes with fresh versions</span></a></li>
-              <li><a href="/worksheets/slope-worksheet-creator.html"><b>Slope of a Line Worksheet Generator</b><span>Slope between two points, with answer keys · PDF or Word</span></a></li>
-              <li><a href="/worksheets/worksheet-grapher.html"><b>Worksheet Grapher</b><span>Graphs to drop into worksheets</span></a></li>
-              <li><a href="/worksheets/graph-paper-generator.html"><b>Graph Paper Generator</b><span>Printable square, dot, polar, hex and log graph paper</span></a></li>
-              <li><a href="/worksheets/axes-graph-maker.html"><b>Axes Graph Maker</b><span>Printable blank coordinate grids with labelled axes</span></a></li>
             </ul>
+            <a class="more" href="/more/worksheet-makers.html">See all 6 worksheet makers &rarr;</a>
           </div>
         </article>
 
         <article class="card pink" id="makers">
-          <div class="top"><div class="icon" aria-hidden="true">&#x2605;</div><h2>Activity makers</h2></div>
+          <a class="top" href="/more/activity-makers.html" title="See all activity makers"><div class="icon" aria-hidden="true">&#x2605;</div><h2>Activity makers</h2></a>
           <div class="body">
             <p>Printable puzzles and mazes to build for your class.</p>
             <ul class="links">
               <li><a href="/worksheets/math-maze-maker.html"><b>Math Maze Maker</b><span>Printable answer mazes for fractions, integers, equations and more</span></a></li>
               <li><a href="/worksheets/line-art-maker.html"><b>Line Art Maker</b><span>Printable line art</span></a></li>
-              <li><a href="/worksheets/word-search-maker.html"><b>Word Search Maker</b><span>Printable word searches from your own word list</span></a></li>
-              <li><a href="/worksheets/sudoku-generator.html"><b>Sudoku Generator</b><span>Printable sudoku puzzles</span></a></li>
-              <li><a href="/worksheets/kakuro-generator.html"><b>Kakuro Generator</b><span>Printable kakuro puzzles</span></a></li>
-              <li><a href="/worksheets/cage-math-puzzles.html"><b>Cage Math Puzzles</b><span>Printable cage arithmetic puzzles</span></a></li>
             </ul>
+            <a class="more" href="/more/activity-makers.html">See all 6 activity makers &rarr;</a>
           </div>
         </article>
 
         <article class="card orange" id="activities">
-          <div class="top"><div class="icon" aria-hidden="true">?</div><h2>Activities</h2></div>
+          <a class="top" href="/more/activities.html" title="See all activities"><div class="icon" aria-hidden="true">?</div><h2>Activities</h2></a>
           <div class="body">
-            <p>Games, labs and demos that practise one idea at a time.</p>
+            <p>Labs, demos and challenges that practise one idea at a time.</p>
             <ul class="links">
               <li><a href="/activities/where-lines-meet.html"><b>Where Lines Meet</b><span>Find where two lines cross</span></a></li>
               <li><a href="/activities/cartesian-battleship.html"><b>Cartesian Battleship</b><span>Fire at ordered pairs (x, y) from −5 to +5</span></a></li>
-              <li><a href="/activities/balance-scale-equations.html"><b>Balance Scale Equations</b><span>Solve equations by keeping the scale balanced</span></a></li>
-              <li><a href="/activities/equation-of-a-line-battleship.html"><b>Equation of a Line Battleship</b><span>Fire whole lines like y = 2x + 1 at the enemy fleet</span></a></li>
-              <li><a href="/tools/scattergories-timer.html"><b>Scattergories Timer</b><span>Timer and letter roller for class games</span></a></li>
-              <li><a href="/activities/frog-pond-integers.html"><b>Frog Pond Integers</b><span>Hop along the number line to add and subtract integers</span></a></li>
-              <li><a href="/activities/robot-motion-graphs.html"><b>Robot Motion Graphs</b><span>Match a robot’s motion to distance-time graphs</span></a></li>
-              <li><a href="/activities/number-set-drop.html"><b>Number Set Drop</b><span>Sort numbers into natural, whole, integer, rational and irrational</span></a></li>
-              <li><a href="/activities/fraction-jeopardy.html"><b>Fraction Jeopardy</b><span>A fraction game show for the whole class</span></a></li>
-              <li><a href="/activities/transformations-lab.html"><b>Transformations Lab (Grade 9)</b><span>Translate, reflect, rotate and dilate shapes</span></a></li>
-              <li><a href="/activities/slope-maze-runner.html"><b>Slope Maze Runner</b><span>Steer through a maze using slope</span></a></li>
-              <li><a href="/activities/permutations-explorer.html"><b>Permutations Explorer</b><span>Arrange objects and count the permutations</span></a></li>
-              <li><a href="/activities/carnival-games-simulator.html"><b>Carnival Games Simulator</b><span>Play carnival games and test the odds</span></a></li>
-              <li><a href="/activities/binomial-plinko.html"><b>Binomial Plinko</b><span>Drop balls and watch the binomial distribution build up</span></a></li>
-              <li><a href="/activities/binomial-distribution-lab.html"><b>Binomial Distribution Lab</b><span>Change n and p and see the distribution change</span></a></li>
-              <li><a href="/activities/normal-approximation.html"><b>Normal Approximation to the Binomial</b><span>See when a normal curve fits a binomial</span></a></li>
-              <li><a href="/activities/sampling-methods-demo.html"><b>Sampling Methods Demo</b><span>Compare random, systematic, stratified and cluster samples</span></a></li>
-              <li><a href="/activities/guess-the-correlation.html"><b>Guess the Correlation</b><span>Estimate r from a scatter plot</span></a></li>
-              <li><a href="/activities/tangram.html"><b>Tangram</b><span>Build shapes from the seven tangram pieces</span></a></li>
-              <li><a href="/activities/tower-of-hanoi.html"><b>Tower of Hanoi</b><span>The classic disc-moving puzzle</span></a></li>
-              <li><a href="/activities/skyscrapers-puzzle.html"><b>Skyscrapers Puzzle</b><span>A logic puzzle of building heights</span></a></li>
             </ul>
+            <a class="more" href="/more/activities.html">See all 21 activities &rarr;</a>
           </div>
         </article>
 
         <article class="card purple" id="utilities">
-          <div class="top"><div class="icon" aria-hidden="true">&#x2699;</div><h2>Utilities</h2></div>
+          <a class="top" href="/more/utilities.html" title="See all utilities"><div class="icon" aria-hidden="true">&#x2699;</div><h2>Utilities</h2></a>
           <div class="body">
             <p>Handy helpers for prep work.</p>
             <ul class="links">
